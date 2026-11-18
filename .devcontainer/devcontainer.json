@@ -3,7 +3,9 @@
 {
   "name": "Docker in Docker setup for StudentOps",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/base:trixie",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
 
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {
@@ -17,13 +19,12 @@
     "ghcr.io/devcontainers/features/java:1": {
       "installGradle": true,
       "installMaven": true,
-      "installAnt": true,
+      "installAnt": false,
       "installGroovy": true,
       "version": "latest",
       "jdkDistro": "open",
       "gradleVersion": "latest",
       "mavenVersion": "latest",
-      "antVersion": "latest",
       "groovyVersion": "latest"
     },
     "ghcr.io/devcontainers/features/nix:1": {
@@ -38,18 +39,13 @@
       "pnpmVersion": "latest",
       "nvmVersion": "latest"
     },
-    "ghcr.io/devcontainers/features/python:1.8.1": {
-      "version": "latest",
-      "installTools": true,
-      "installJupyterlab": true
-    },
-    "ghcr.io/devcontainers/features/github-cli:1": {
-      "installDirectlyFromGitHubRelease": true,
-      "version": "latest"
-    },
     "ghcr.io/devcontainers/features/python:1": {
       "installTools": true,
       "installJupyterlab": true,
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "installDirectlyFromGitHubRelease": true,
       "version": "latest"
     },
     "ghcr.io/skriptfabrik/devcontainer-features/gitlab-cli:1": {
