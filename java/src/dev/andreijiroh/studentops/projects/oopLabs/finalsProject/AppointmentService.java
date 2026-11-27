@@ -64,4 +64,34 @@ public class AppointmentService {
         }
         return false;
     }
+
+    public java.util.List<Appointment> everyAppointment() { return repository.findAll(); }
+
+    public java.util.List<Doctor> everyDoctor() {
+        return new java.util.ArrayList<>(doctors.values());
+    }
+
+    public java.util.List<Patient> everyPatient() {
+        return new java.util.ArrayList<>(patients.values());
+    }
+
+    public java.util.Optional<Doctor> findDoctor(String id) {
+        return java.util.Optional.ofNullable(doctors.get(id));
+    }
+
+    public java.util.Optional<Patient> findPatient(String id) {
+        return java.util.Optional.ofNullable(patients.get(id));
+    }
+
+    public boolean removeDoctor(String id) {
+        return doctors.remove(id) != null;
+    }
+
+    public boolean removePatient(String id) {
+        return patients.remove(id) != null;
+    }
+
+    public java.util.List<Appointment> appointmentsForPatient(String patientId) {
+        return repository.findByPatient(patientId);
+    }
 }
