@@ -11,6 +11,7 @@
 	],
 	"settings": {
 		"java.import.maven.enabled": true,
-		"java.import.gradle.enabled": true
+		"java.import.gradle.enabled": true,
+		"git.openRepositoryInParentFolders": "always"
 	}
 }
